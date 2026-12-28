@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Parking History</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+    <h1>Smart Parking Management System</h1>
+
+    <h2>Parking History</h2>
+
+    <h3>
+        Total Revenue: ₹<%= totalRevenue.toFixed(2) %>
+    </h3>
+
+    <a href="/">Back to Dashboard</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="12" cellspacing="0">
+
+        <thead>
+
+            <tr>
+
+                <th>Record ID</th>
+                <th>Vehicle Number</th>
+                <th>Owner Name</th>
+                <th>Vehicle Type</th>
+                <th>Slot Number</th>
+                <th>Entry Time</th>
+                <th>Exit Time</th>
+                <th>Parking Fee</th>
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% records.forEach(record => { %>
+
+                <tr>
+
+                    <td><%= record.record_id %></td>
+
+                    <td><%= record.vehicle_number %></td>
+
+                    <td><%= record.owner_name %></td>
+
+                    <td><%= record.vehicle_type %></td>
+
+                    <td><%= record.slot_number %></td>
+
+                    <td>
+                        <%= new Date(record.entry_time).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) %>
+                    </td>
+
+                    <td>
+
+                        <% if (record.exit_time) { %>
+
+                            <%= new Date(record.exit_time).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) %>
+
+                        <% } else { %>
+
+                            Not Exited
+
+                        <% } %>
+
+                    </td>
+
+                    <td>
+
+                        <% if (record.exit_time) { %>
+
+                            ₹<%= Number(record.parking_fee).toFixed(2) %>
+
+                        <% } else { %>
+
+                            Pending
+
+                        <% } %>
+
+                    </td>
+
+                    <td>
+
+                        <%= record.exit_time ? 'Completed' : 'Active' %>
+
+                    </td>
+
+                </tr>
+
+            <% }); %>
+
+        </tbody>
+
+    </table>
+
+</body>
+
+</html>

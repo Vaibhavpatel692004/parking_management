@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Parking Management System</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+    <h1>Smart Parking Management System</h1>
+
+    <h2>Parking Dashboard</h2>
+
+    <form action="/entry" method="GET">
+        <button type="submit">Add Vehicle</button>
+    </form>
+
+    <br>
+
+    <form action="/history" method="GET">
+        <button type="submit">Parking History</button>
+    </form>
+
+    <br>
+
+    <h3>Total Slots: <%= slots.length %></h3>
+
+    <h3>
+        Available Slots:
+        <%= slots.filter(s => s.status === 'Available').length %>
+    </h3>
+
+    <h3>
+        Occupied Slots:
+        <%= slots.filter(s => s.status === 'Occupied').length %>
+    </h3>
+
+    <br>
+
+    <div class="container">
+
+        <% slots.forEach(slot => { %>
+
+            <div class="slot">
+
+                <h3>Slot: <%= slot.slot_number %></h3>
+
+                <p>
+                    <strong>Status:</strong>
+                    <%= slot.status %>
+                </p>
+
+                <% if (slot.record_id != null) { %>
+
+                    <p>
+                        <strong>Vehicle Number:</strong>
+                        <%= slot.vehicle_number %>
+                    </p>
+
+                    <p>
+                        <strong>Owner Name:</strong>
+                        <%= slot.owner_name %>
+                    </p>
+
+                    <p>
+                        <strong>Vehicle Type:</strong>
+                        <%= slot.vehicle_type %>
+                    </p>
+
+                    <p>
+                        <strong>Entry Time:</strong>
+                        <%= new Date(slot.entry_time).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) %>
+                    </p>
+
+                    <form action="/exit/<%= slot.record_id %>"
+                          method="POST">
+
+                        <button type="submit">
+                            Exit Parking
+                        </button>
+
+                    </form>
+
+                <% } else { %>
+
+                    <p>Empty Parking Slot</p>
+
+                <% } %>
+
+            </div>
+
+        <% }); %>
+
+    </div>
+
+</body>
+</html>

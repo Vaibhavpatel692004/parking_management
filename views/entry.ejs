@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Entry</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>Smart Parking Management System</h1>
+
+    <h2>Vehicle Entry Form</h2>
+
+    <form action="/entry" method="POST">
+
+        <label>Vehicle Number:</label>
+        <br>
+        <input type="text" name="vehicle_number"
+               placeholder="MP17AB1234" required>
+
+        <br><br>
+
+        <label>Owner Name:</label>
+        <br>
+        <input type="text" name="owner_name"
+               placeholder="Enter Owner Name" required>
+
+        <br><br>
+
+        <label>Vehicle Type:</label>
+        <br>
+
+        <select name="vehicle_type" required>
+            <option value="Car">Car</option>
+            <option value="Bike">Bike</option>
+            <option value="SUV">SUV</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Park Vehicle</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>
